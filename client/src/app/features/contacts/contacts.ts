@@ -20,13 +20,13 @@ import { ImportDialogComponent } from './import-dialog';
         <h1>Contacts</h1>
         <p>{{ auth.isAdmin() ? 'All leads and customers' : 'Your leads and customers' }}</p>
       </div>
-      <div class="row">
+      <div class="row" data-tour="contacts-actions">
         <button class="btn" (click)="importing.set(true)">⇪ Import CSV</button>
         <button class="btn primary" (click)="creating.set(true)">+ New contact</button>
       </div>
     </div>
 
-    <div class="card flush">
+    <div class="card flush" data-tour="contacts-table">
       <div class="row filters">
         <input class="input search" type="search" placeholder="Search name, company or email" [ngModel]="q()" (ngModelChange)="search($event)" />
         <select class="input cap narrow" [ngModel]="source()" (ngModelChange)="source.set($event); reload()">

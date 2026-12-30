@@ -31,7 +31,7 @@ import { readError } from '../../core/api.service';
           <button type="button" class="btn sm" (click)="useDemo('sales')">Sales rep</button>
         </div>
       </form>
-      <p class="muted foot">Angular · Go · PostgreSQL</p>
+      <p class="muted foot">New here? A short guided tour starts after you sign in.<br />Angular · Go · PostgreSQL</p>
     </div>
   `,
   styles: `
@@ -43,7 +43,7 @@ import { readError } from '../../core/api.service';
     .box h1 { margin-bottom: 4px; } .box p { margin: 0 0 20px; }
     .full { width: 100%; justify-content: center; margin-top: 4px; }
     .demo { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .foot { margin-top: 16px; font-size: 12px; }
+    .foot { margin-top: 16px; font-size: 12px; text-align: center; line-height: 1.7; }
   `,
 })
 export class LoginComponent {

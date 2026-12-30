@@ -34,7 +34,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
     @if (error()) { <div class="alert error">{{ error() }}</div> }
 
-    <div class="board" [class.loading]="loading()">
+    <div class="board" [class.loading]="loading()" data-tour="board">
       @for (col of columns(); track col.stage) {
         <section class="col" [class.over]="dragOver() === col.stage" [class.closed]="col.stage === 'won' || col.stage === 'lost'"
           (dragover)="onDragOver($event, col.stage)" (dragleave)="dragOver.set(null)" (drop)="onDrop($event, col.stage)">

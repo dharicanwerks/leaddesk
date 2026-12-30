@@ -1,11 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { TourService } from '../../core/tour.service';
+import { TourComponent } from '../../shared/tour';
 
 /** App frame: sidebar navigation + top bar + routed page. */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TourComponent],
   template: `
     <div class="shell" [class.open]="menuOpen()">
       <aside>
@@ -22,7 +24,8 @@ import { AuthService } from '../../core/auth.service';
         <header>
           <button class="icon-btn menu" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">☰</button>
           <span class="spacer"></span>
-          <div class="user">
+          <button class="btn sm tour-btn" (click)="tour.start()" title="Guided tour of the sales flow">▶ Tour</button>
+          <div class="user" data-tour="user-menu">
             <div class="avatar">{{ auth.user()?.name?.charAt(0) }}</div>
             <div>
               <div class="name">{{ auth.user()?.name }}</div>
@@ -34,6 +37,7 @@ import { AuthService } from '../../core/auth.service';
         <main><router-outlet /></main>
       </div>
     </div>
+    <app-tour />
   `,
   styles: `
     .shell { display: flex; min-height: 100vh; }
@@ -51,6 +55,7 @@ import { AuthService } from '../../core/auth.service';
     .name { font-weight: 600; font-size: 13px; } .role { font-size: 12px; color: var(--muted); text-transform: capitalize; }
     main { padding: 24px; max-width: 1400px; width: 100%; }
     .menu { display: none; }
+    .tour-btn { color: var(--primary); border-color: var(--primary-soft); background: var(--primary-soft); }
     @media (max-width: 900px) {
       aside { position: fixed; left: -240px; z-index: 40; transition: left .2s; }
       .shell.open aside { left: 0; box-shadow: 0 0 40px rgba(0,0,0,.3); }
@@ -61,7 +66,13 @@ import { AuthService } from '../../core/auth.service';
 })
 export class ShellComponent {
   auth = inject(AuthService);
+  tour = inject(TourService);
   menuOpen = signal(false);
+
+  constructor() {
+    // First visit on this browser: start the guided tour automatically.
+    if (!this.tour.seen) setTimeout(() => this.tour.start(), 600);
+  }
 
   nav = [
     { path: '/dashboard', label: 'Dashboard', icon: '▦' },

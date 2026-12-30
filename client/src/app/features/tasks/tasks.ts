@@ -29,7 +29,7 @@ type View = 'overdue' | 'today' | 'upcoming' | 'done';
       }
     </div>
 
-    <div class="tabs">
+    <div class="tabs" data-tour="task-tabs">
       @for (t of tabs; track t.key) {
         <button [class.active]="active() === t.key" (click)="select(t.key)">
           {{ t.label }}

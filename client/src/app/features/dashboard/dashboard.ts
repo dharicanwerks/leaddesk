@@ -22,7 +22,7 @@ import { BarChartComponent, BarPoint } from '../../shared/bar-chart';
     @if (error()) { <div class="alert error">{{ error() }}</div> }
 
     @if (data(); as d) {
-      <div class="grid kpis">
+      <div class="grid kpis" data-tour="kpis">
         <div class="card kpi">
           <span class="label">Open pipeline</span>
           <strong>{{ d.totals.open_value | inr: true }}</strong>
@@ -46,7 +46,7 @@ import { BarChartComponent, BarPoint } from '../../shared/bar-chart';
       </div>
 
       <div class="grid two">
-        <div class="card">
+        <div class="card" data-tour="stages">
           <h2>Pipeline by stage</h2>
           @for (s of d.byStage; track s.stage) {
             <div class="stage-row">

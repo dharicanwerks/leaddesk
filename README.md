@@ -9,6 +9,7 @@ LeadDesk is a CRM for a small sales team. It tracks leads, moves deals through a
 
 ## Features
 
+- **Guided tour.** A 13-step walkthrough follows one sale from the first contact to a won deal. It moves between pages by itself, highlights each part of the screen and explains it. It starts automatically on the first login and can be replayed from the **Tour** button. Admins and sales reps get slightly different steps.
 - **Pipeline board.** Drag a deal from one stage column to another (New → Contacted → Proposal → Negotiation → Won / Lost). The board updates at once and rolls back if the server refuses the change. Marking a deal Lost asks for a reason.
 - **Contacts.** Search, filter by lead source and owner, and page through results. Each contact page shows its deals, open follow-ups and a timeline of calls, meetings, notes and stage changes.
 - **CSV import.** The server checks every row and reports problems by row number. Valid rows are saved in one transaction, and rows whose email already exists are skipped instead of duplicated.

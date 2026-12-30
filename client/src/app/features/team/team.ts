@@ -18,7 +18,7 @@ import { DialogComponent } from '../../shared/dialog';
       <button class="btn primary" (click)="adding.set(true)">+ Add member</button>
     </div>
     @if (error()) { <div class="alert error">{{ error() }}</div> }
-    <div class="card flush table-wrap">
+    <div class="card flush table-wrap" data-tour="team-table">
       <table class="table">
         <thead><tr><th>Name</th><th>Role</th><th class="num">Contacts</th><th class="num">Open deals</th><th class="num">Open value</th><th class="num">Won (90 days)</th><th>Joined</th></tr></thead>
         <tbody>

@@ -47,7 +47,7 @@ import { LostDialogComponent } from '../pipeline/lost-dialog';
             </dl>
           </div>
 
-          <div class="card flush">
+          <div class="card flush" data-tour="contact-deals">
             <div class="head"><h2>Deals</h2><button class="btn sm" (click)="newDeal.set(true)">+ Deal</button></div>
             @for (deal of d.deals; track deal.id) {
               <button class="deal" (click)="editDeal.set(deal)">
@@ -73,11 +73,11 @@ import { LostDialogComponent } from '../pipeline/lost-dialog';
         </div>
 
         <div class="main-col">
-          <div class="card">
+          <div class="card" data-tour="log-activity">
             <h2>Log activity</h2>
             <app-activity-form [contactId]="d.contact.id" [deals]="openDeals()" (saved)="load()" />
           </div>
-          <div class="card">
+          <div class="card" data-tour="timeline">
             <h2>Timeline</h2>
             <ol class="timeline">
               @for (item of d.timeline; track $index) {
