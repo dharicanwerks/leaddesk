@@ -4,7 +4,7 @@ LeadDesk is a CRM for a small sales team. It tracks leads, moves deals through a
 
 **Stack:** Angular 21 (signals, standalone components) · Go (chi, pgx) · PostgreSQL
 
-> **Live demo:** https://dharicanwerks.github.io/leaddesk/
+> **Live demo:** https://dharicanwerks.github.io/leaddesk/ · API: https://leaddesk-api-bdkl.onrender.com/health
 > Click **Admin** or **Sales rep** on the login page. The free server can take up to a minute to wake up on the first visit.
 
 ## Features
