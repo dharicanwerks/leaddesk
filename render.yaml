@@ -1,0 +1,20 @@
+# Render blueprint for the LeadDesk API (Go). Secrets are set in the Render dashboard.
+services:
+  - type: web
+    name: leaddesk-api
+    runtime: go
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: go build -ldflags "-s -w" -o app ./cmd/api
+    startCommand: ./app
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://dharicanwerks.github.io
+      - key: DEMO_RESEED_DAYS
+        value: "3"

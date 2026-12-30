@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+*.exe
+.env
+.env.*
+!.env.example
+*.log
